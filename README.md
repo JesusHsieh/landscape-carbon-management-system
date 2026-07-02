@@ -32,6 +32,35 @@ It is **not** intended for third-party verification, carbon credit application, 
 
 ---
 
+## 依循標準 Standards Basis
+
+系統採**分層對應**的標準架構，方法學對齊如下（所有結果均為**未經第三方查驗**之設計階段聲明）：
+
+| 範圍 | 依循標準 |
+|------|---------|
+| 蘊含碳／生命週期排放 | 內政部 低碳（低蘊含碳）建築評估 **LEBR**、**EN 15978 / ISO 21931-1**、**ISO 14067**（產品碳足跡） |
+| 碳匯／移除量 | **ISO 14064-2**（專案層級 GHG 減量與移除，相對基線） |
+| 淨零／碳中和宣稱 | **ISO 14068-1**（Carbon neutrality） |
+| 生命週期模組 | A1–A5、B2–B4、B6–B7、C（依 EN 15978 情境模擬） |
+| 查驗狀態 | **未經 ISO 14064-3 查驗、未由 ISO 14065 認證機構驗證** |
+
+> **定位**：依上述方法學產出「未經 ISO 14064-3 查驗之設計階段 GHG 聲明」，供設計比較與實質參考，非正式碳盤查、碳權或法規申報依據。內政部 LEBR 為建築尺度、僅涵蓋蘊含碳與使用碳，景觀基地屬類推套用；植栽固碳與土壤有機碳係數環境部資料庫未涵蓋，採文獻／林業署估算，屬較高不確定性項目。
+
+---
+
+## 資料來源 Data Sources
+
+係數數值**預設留空**，須由使用者自官方來源查詢後手動填入，避免使用未經查證的示範值。
+
+| 來源 | 用途 | 授權 |
+|------|------|------|
+| **環境部 產品碳足跡資訊網**（[cfp.moenv.gov.tw](https://cfp.moenv.gov.tw/WebPage/Index.aspx)） | 材料／電力碳係數、產品類別規則 **PCR** | 免費官方，優先來源 |
+| **環境部 碳足跡排放係數開放資料**（[data.moenv.gov.tw](https://data.moenv.gov.tw/dataset/detail/CFP_P_02)） | 基礎原物料係數 | 免費官方 |
+| 林業及自然保育署 / 學術文獻 | 植栽固碳、土壤有機碳（環境部未涵蓋） | 公開 |
+| Climatiq / EC3 等商用資料庫 | 開發測試參考 | 多屬付費或**非商業授權**，顧問／商用用途不適用免費方案 |
+
+---
+
 ## 專案目的
 
 - 探索景觀設計如何導入碳管理與淨零思維
@@ -73,8 +102,8 @@ NCMS 的核心架構包含三個主要碳管理面向：
 | **Scenario** | 多方案情境比較（Baseline / Low Carbon / Nature Positive） |
 | **Reduction** | 減碳策略清單與優先順序建議 |
 | **Reporting** | 景觀碳管理報告預覽，含摘要、量化數值、免責聲明，支援多版本輸出 |
-| **Sources** | 碳排係數來源登錄與可信度分級（A / B / C / Demo）；**Climatiq API 即時搜尋**，搜尋結果可一鍵匯入係數庫 |
-| **Data Input** | 手動資料輸入頁：6 個分頁（專案設定、BOQ、植栽、土壤、維護、碳係數），支援草稿儲存與 localStorage 保存 |
+| **Sources** | 碳排係數來源登錄與可信度分級（A / B / C / Demo）；頁首標示**環境部產品碳足跡資訊網 / PCR** 為優先免費來源，並保留 Climatiq API 即時搜尋（選用，非商業授權） |
+| **Data Input** | 手動資料輸入頁：6 個分頁（專案設定、BOQ、植栽、土壤、維護、碳係數）；碳係數分頁數值預設留空並附環境部查詢連結，支援草稿儲存與 localStorage 保存 |
 | **System Status** | 系統資訊、模組運行狀態與 Prototype 聲明 |
 
 ---
@@ -161,7 +190,7 @@ npm install
 # 設定環境變數（複製範本後填入 API Key）
 cp .env.example .env.local
 
-# 啟動開發伺服器（port 3002）
+# 啟動開發伺服器（port 3000）
 npm run dev
 
 # 建置靜態輸出
@@ -171,12 +200,14 @@ npm run build
 npm run preview
 ```
 
-### 外部 API 設定
+### 外部 API 設定（選用）
 
 | 變數 | 說明 | 取得方式 |
 |------|------|---------|
-| `VITE_CLIMATIQ_API_KEY` | Climatiq 碳係數搜尋 API（免費 500 req/月） | [app.climatiq.io](https://app.climatiq.io) |
+| `VITE_CLIMATIQ_API_KEY` | Climatiq 碳係數搜尋 API（選用） | [app.climatiq.io](https://app.climatiq.io) |
 
+> **主要係數來源為環境部產品碳足跡資訊網（手動查詢，免 API Key）**，Climatiq 僅為選用的即時搜尋輔助。
+> 注意：Climatiq 免費（Starter）方案為**非商業授權**，其對「顧問工作／軟體產品」的商業用途需付費方案；顧問或正式交付用途請以環境部 / PCR / 正式 EPD 為準。
 > 未設定 API Key 時系統仍可正常運作，Sources 頁面搜尋功能會顯示設定說明。
 
 ---
@@ -206,7 +237,7 @@ Data Input 頁支援將輸入資料儲存至 `localStorage`（key: `ncms_project
 
 ## 免責聲明
 
-本專案目前為**概念型前端原型**，所有資料、係數、碳匯數值與計算結果皆為設計階段展示與學習用途。
+本專案目前為**概念型前端原型**。方法學雖對應「[依循標準 Standards Basis](#依循標準-standards-basis)」所列之 LEBR / EN 15978 / ISO 14067 / 14064-2 / 14068-1 架構，但所有資料、係數、碳匯數值與計算結果皆為設計階段展示與學習用途，且**未經 ISO 14064-3 查驗**。
 
 本系統目前**不適用**於：
 - 第三方查證

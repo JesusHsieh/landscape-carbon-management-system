@@ -105,6 +105,30 @@ const Sources = () => {
         </p>
       </div>
 
+      {/* ── 優先資料來源：環境部（免費官方） ── */}
+      <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 space-y-3">
+        <div className="flex items-start gap-2">
+          <Database className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="text-[13px] text-ink font-bold">優先資料來源：環境部（免費官方查詢）</p>
+            <p className="text-[13px] text-secondary/80 leading-relaxed max-w-3xl">
+              材料與電力碳係數、產品類別規則 (PCR) 請優先至<span className="text-ink font-bold">環境部產品碳足跡資訊網</span>查詢後手動填入，屬免費官方來源、可作實質參考。
+              植栽固碳與土壤有機碳係數環境部未涵蓋，請另查林業及自然保育署或學術文獻。其餘商用資料庫 (Climatiq / EC3 等) 多需付費或屬非商業授權，僅供開發測試參考。
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3 pl-6">
+          <a href="https://cfp.moenv.gov.tw/WebPage/Index.aspx" target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1 text-[13px] text-primary hover:underline">
+            環境部產品碳足跡資訊網（含 PCR）<ExternalLink className="w-3 h-3" />
+          </a>
+          <a href="https://data.moenv.gov.tw/dataset/detail/CFP_P_02" target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1 text-[13px] text-primary hover:underline">
+            碳足跡排放係數開放資料<ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+      </div>
+
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {[

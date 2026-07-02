@@ -143,6 +143,30 @@ const Reporting = () => {
               </p>
             </section>
 
+            <section className="space-y-5">
+              <h3 className="text-lg font-black text-primary border-b-2 border-primary/10 pb-2">依循標準 Standards Basis</h3>
+              <p className="text-sm leading-relaxed text-[#4A4A4A]">
+                本評估採分層對應之標準架構。蘊含碳與生命週期排放側對應建築/營建碳足跡方法；碳匯與淨零側對應專案層級 GHG 與碳中和標準。所有結果為<span className="font-bold">未經第三方查驗</span>之設計階段聲明。
+              </p>
+              <div className="space-y-2 text-sm">
+                {[
+                  { scope: '蘊含碳／生命週期排放', std: '內政部 低碳（低蘊含碳）建築評估（LEBR）、EN 15978 / ISO 21931-1、ISO 14067（產品碳足跡）' },
+                  { scope: '碳匯／移除量', std: 'ISO 14064-2（專案層級 GHG 減量與移除，相對基線）' },
+                  { scope: '淨零／碳中和宣稱', std: 'ISO 14068-1（Carbon neutrality）' },
+                  { scope: '生命週期模組', std: 'A1-A5、B2-B4、B6-B7、C（依 EN 15978 情境模擬）' },
+                  { scope: '查驗狀態', std: '未經 ISO 14064-3 查驗、未由 ISO 14065 認證機構驗證' },
+                ].map((r, i) => (
+                  <div key={i} className="grid grid-cols-[130px_1fr] gap-3 border-b border-black/5 pb-2">
+                    <span className="text-secondary font-bold">{r.scope}</span>
+                    <span className="text-[#2D2D2D]">{r.std}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[13px] text-secondary italic leading-relaxed bg-primary/5 border border-primary/10 rounded-lg p-3">
+                定位：依上述標準之方法學產出「未經 ISO 14064-3 查驗之設計階段 GHG 聲明」，供設計比較與實質參考，非正式碳盤查、碳權或法規申報依據。植栽固碳與土壤有機碳係數環境部產品碳足跡資料庫未涵蓋，採文獻／林業署估算，屬較高不確定性項目。
+              </p>
+            </section>
+
             <section className="space-y-8">
               <h3 className="text-lg font-black text-primary border-b-2 border-primary/10 pb-2">核心量化結果 Metrics</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 text-[#2D2D2D]">
@@ -223,7 +247,7 @@ const Reporting = () => {
             <div className="pt-12 border-t border-black/10 text-[13px] text-secondary leading-relaxed space-y-4">
               <p className="font-bold">免責聲明 Disclaimer：</p>
               <p className="italic opacity-80">
-                本報告所列碳排、碳匯、抵平年份與減碳潛力，均基於 NCMS Prototype v0.1 示範資料與簡化模型產出。材料係數、植栽成長模型、土壤有機碳變化與維護頻率尚未經第三方查證，亦未接入正式 EPD、官方係數庫或現地監測資料。因此本報告僅供設計階段方案比較、內部溝通與概念展示使用，不可作為正式碳盤查、碳權申請、第三方驗證或法規申報依據。
+                本報告方法學對應 內政部低碳（低蘊含碳）建築評估（LEBR）／ EN 15978 / ISO 21931-1、ISO 14067（蘊含碳與生命週期排放），以及 ISO 14064-2（碳匯與移除）、ISO 14068-1（淨零／碳中和宣稱）之架構。惟所列碳排、碳匯、抵平年份與減碳潛力，係以 NCMS Prototype v0.1 之簡化模型與使用者手動輸入之係數產出；材料係數應以環境部產品碳足跡資訊網 / PCR 或正式 EPD 為準，植栽固碳與土壤有機碳採文獻估算，尚未經現地監測。本報告<span className="font-bold not-italic">未經 ISO 14064-3 查驗、亦未由 ISO 14065 認證機構驗證</span>，僅供設計階段方案比較、內部溝通與概念展示，不可作為正式碳盤查、碳權申請、第三方驗證或法規申報依據。
               </p>
               <div className="flex justify-between font-mono pt-4 text-[8px] opacity-40">
                  <span>REPORT_UID: NCMS-20240502-001</span>

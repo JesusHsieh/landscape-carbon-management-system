@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { FileText, Layers, ClipboardList, Trees, Map, AlertCircle, Database, Settings, Wrench } from 'lucide-react';
+import { FileText, Layers, ClipboardList, Trees, Map, AlertCircle, Database, Settings, Wrench, ExternalLink } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useProject } from '../store/projectStore';
 import { maintenanceScenarios } from '../data/defaults/defaultMaintenance';
@@ -441,6 +441,26 @@ const DataInput = () => {
       {tab === 5 && (
         <Card title="碳係數登錄 Carbon Factor Registry" icon={Database}>
           <div className="space-y-4">
+            <div className="p-3 bg-primary/5 border border-primary/20 rounded-xl space-y-2">
+              <div className="flex items-start gap-2 text-[13px] text-secondary leading-relaxed">
+                <Database className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span>
+                  係數數值預設<span className="text-ink font-bold">留空</span>，請自官方來源查詢後手動填入，勿使用未經查證之數值。
+                  材料 / 電力係數與 PCR 文件可於<span className="text-ink font-bold">環境部產品碳足跡資訊網</span>查詢；
+                  植栽固碳與土壤有機碳係數環境部未涵蓋，請另查林業及自然保育署或文獻。
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-3 pl-6">
+                <a href="https://cfp.moenv.gov.tw/WebPage/Index.aspx" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-[13px] text-primary hover:underline">
+                  環境部產品碳足跡資訊網（含 PCR）<ExternalLink className="w-3 h-3" />
+                </a>
+                <a href="https://data.moenv.gov.tw/dataset/detail/CFP_P_02" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-[13px] text-primary hover:underline">
+                  碳足跡排放係數開放資料<ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[13px]">
                 <thead>
@@ -479,7 +499,7 @@ const DataInput = () => {
               <span className="text-[13px] text-secondary/40">共 {factors.length} 筆係數</span>
             </div>
             <div className="p-3 bg-accent/5 border border-accent/10 rounded-xl text-[13px] text-accent/80 italic">
-              * 此頁輸入的係數將對應 Sources 頁的係數登錄表，未來版本將自動連結計算引擎。
+              * 數值留空代表尚未查證；請填入環境部 / PCR / EPD 之官方係數並於來源欄註明出處與年份。
             </div>
           </div>
         </Card>

@@ -36,6 +36,8 @@ const Dashboard = () => {
             <span className="text-primary font-bold text-right">A1-A5, B2-B4, B6-B7, C</span>
             <span className="text-secondary">碳匯範圍</span>
             <span className="text-primary font-bold text-right">植栽碳匯、土壤碳匯</span>
+            <span className="text-secondary">依循標準</span>
+            <span className="text-primary font-bold text-right text-[11px] leading-tight">LEBR · EN 15978 · ISO 14067<br/>14064-2 · 14068-1（未經查驗）</span>
             <span className="text-secondary">資料狀態</span>
             <span className="text-accent font-bold text-right">Prototype Mock Data</span>
           </div>
